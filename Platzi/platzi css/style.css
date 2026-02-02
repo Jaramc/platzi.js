@@ -1,0 +1,25 @@
+/* /* div:has(p) {
+    border: 2px solid pink;
+    padding: 10px;
+    background-color: lightyellow;
+} */
+
+/* label:has(input:checked) {
+    color: purple;
+    font-weight: bold;
+} */
+
+/* table:has(tr) + p {
+    display: block;
+    color: blueviolet;
+}
+
+p {
+    display: none;
+}  */
+
+:is(h1,h2,h3){
+    color:aqua;
+    text-align: center;
+    text-transform: uppercase;
+}

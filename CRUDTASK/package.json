@@ -1,0 +1,12 @@
+{
+  "name": "crudzaso",
+  "version": "1.0.0",
+  "description": "Sistema de gestión de tareas académicas",
+  "scripts": {
+    "server": "json-server --watch db.json --port 3000",
+    "start": "json-server --watch db.json --port 3000"
+  },
+  "devDependencies": {
+    "json-server": "^0.17.0"
+  }
+}
