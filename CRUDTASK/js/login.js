@@ -13,47 +13,47 @@ document.getElementById('togglePassword').addEventListener('click', function() {
 
 document.getElementById('loginForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    console.log('Formulario de login enviado');
+    console.log('Login form submitted');
     
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
     console.log('Email:', email);
     
     if (!email || !password) {
-        console.log('Validación fallida: campos vacíos');
-        alert('Por favor llena todos los campos');
+        console.log('Validation failed: empty fields');
+        alert('Please fill all fields');
         return;
     }
     
-    console.log('Validación OK, iniciando petición...');
+    console.log('Validation OK, starting request...');
     const submitBtn = this.querySelector('button[type="submit"]');
     const originalText = submitBtn.textContent;
-    submitBtn.textContent = 'Iniciando sesión...';
+    submitBtn.textContent = 'Signing in...';
     submitBtn.disabled = true;
     
     try {
         const user = await loginUser(email, password);
-        console.log('Respuesta del login:', user);
+        console.log('Login response:', user);
         
         if (user) {
             saveSession(user);
-            console.log('Sesión guardada, redirigiendo...');
-            alert(`¡Bienvenido ${user.fullName}!`);
+            console.log('Session saved, redirecting...');
+            alert(`Welcome ${user.fullName}!`);
             
             if (user.role === 'admin') {
-                console.log('Redirigiendo a admin dashboard');
+                console.log('Redirecting to admin dashboard');
                 window.location.href = 'admin-dashboard.html';
             } else {
-                console.log('Redirigiendo a user dashboard');
+                console.log('Redirecting to user dashboard');
                 window.location.href = 'user-dashboard.html';
             }
         } else {
-            console.log('Credenciales inválidas');
-            alert('Email o contraseña incorrectos');
+            console.log('Invalid credentials');
+            alert('Incorrect email or password');
         }
     } catch (error) {
-        console.error('Error en login:', error);
-        alert('Error al conectar con el servidor. Verifica que JSON Server esté corriendo.');
+        console.error('Error in login:', error);
+        alert('Error connecting to server. Please verify that JSON Server is running.');
     }
     
     submitBtn.textContent = originalText;

@@ -1,9 +1,9 @@
 document.addEventListener('DOMContentLoaded', function() {
     const user = getCurrentUser();
-    console.log('Página new-task cargada, usuario:', user);
+    console.log('New-task page loaded, user:', user);
     
     if (!user) {
-        console.log('No hay sesión, redirigiendo a login');
+        console.log('No session, redirecting to login');
         window.location.href = 'index.html';
         return;
     }
@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 document.getElementById('createTaskForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    console.log('Formulario de crear tarea enviado');
+    console.log('Create task form submitted');
     
     const user = getCurrentUser();
     
@@ -36,8 +36,8 @@ document.getElementById('createTaskForm').addEventListener('submit', async funct
     };
     
     if (!taskData.title) {
-        console.log('Validación fallida: título vacío');
-        alert('Por favor ingresa un título para la tarea');
+        console.log('Validation failed: empty title');
+        alert('Please enter a title for the task');
         document.getElementById('taskTitle').focus();
         return;
     }
@@ -47,7 +47,7 @@ document.getElementById('createTaskForm').addEventListener('submit', async funct
     submitBtn.innerHTML = '<i class="bi bi-hourglass"></i> Saving...';
     submitBtn.disabled = true;
     
-    console.log('Enviando tarea:', taskData);
+    console.log('Sending task:', taskData);
     try {
         const response = await fetch(`${API_URL}/tasks`, {
             method: 'POST',
@@ -58,18 +58,18 @@ document.getElementById('createTaskForm').addEventListener('submit', async funct
         });
         
         if (response.ok) {
-            console.log('Tarea creada exitosamente');
+            console.log('Task created successfully');
             if (user.role === 'admin') {
                 window.location.href = 'admin-dashboard.html';
             } else {
                 window.location.href = 'user-dashboard.html';
             }
         } else {
-            console.log('Error en respuesta:', response.status);
-            throw new Error('Error al crear la tarea');
+            console.log('Error in response:', response.status);
+            throw new Error('Error creating task');
         }
     } catch (error) {
-        alert('Error al crear la tarea. Por favor intenta nuevamente.');
+        alert('Error creating task. Please try again.');
         console.error('Error:', error);
         
         submitBtn.innerHTML = originalText;

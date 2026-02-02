@@ -1,15 +1,15 @@
 document.addEventListener('DOMContentLoaded', function() {
     const user = getCurrentUser();
-    console.log('Admin dashboard cargado, usuario:', user);
+    console.log('Admin dashboard loaded, user:', user);
     
     if (!user) {
-        console.log('No hay sesión, redirigiendo');
+        console.log('No session, redirecting');
         window.location.href = 'index.html';
         return;
     }
     
     if (user.role !== 'admin') {
-        console.log('Usuario no es admin, redirigiendo');
+        console.log('User is not admin, redirecting');
         window.location.href = 'user-dashboard.html';
         return;
     }
@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('userName').textContent = user.fullName;
     document.getElementById('userRole').textContent = 'Administrator';
     
-    console.log('Cargando datos del admin dashboard...');
+    console.log('Loading admin dashboard data...');
     loadDashboardData();
     loadAllTasks();
     
@@ -52,19 +52,19 @@ async function loadDashboardData() {
     }
 }
 
-// Cargar todas las tareas de todos los usuarios
+// Load all tasks from all users
 async function loadAllTasks() {
-    console.log('Cargando todas las tareas (admin)');
+    console.log('Loading all tasks (admin)');
     try {
         const tasksResponse = await fetch(`${API_URL}/tasks`);
         allTasks = await tasksResponse.json();
-        console.log('Tareas cargadas:', allTasks.length);
+        console.log('Tasks loaded:', allTasks.length);
         
         const usersResponse = await fetch(`${API_URL}/users`);
         allUsers = await usersResponse.json();
-        console.log('Usuarios cargados:', allUsers.length);
+        console.log('Users loaded:', allUsers.length);
         
-        console.log('Mostrando tareas en tabla admin...');
+        console.log('Displaying tasks in admin table...');
         displayTasks(allTasks);
         
     } catch (error) {
@@ -79,7 +79,7 @@ async function loadAllTasks() {
     }
 }
 
-// Mostrar tareas en la tabla
+// Display tasks in table
 function displayTasks(tasks) {
     const tbody = document.getElementById('tasksTableBody');
     

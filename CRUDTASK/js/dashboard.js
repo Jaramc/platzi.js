@@ -1,21 +1,21 @@
 document.addEventListener('DOMContentLoaded', function() {
     const user = getCurrentUser();
-    console.log('Dashboard cargado, usuario:', user);
+    console.log('Dashboard loaded, user:', user);
     
     if (!user) {
-        console.log('No hay usuario, redirigiendo a login');
+        console.log('No user, redirecting to login');
         window.location.href = 'index.html';
         return;
     }
     
     if (user.role !== 'user') {
-        console.log('Usuario es admin, redirigiendo');
+        console.log('User is admin, redirecting');
         window.location.href = 'admin-dashboard.html';
         return;
     }
     
     if (user.avatar) {
-        console.log('Usuario tiene avatar, actualizando...');
+        console.log('User has avatar, updating...');
         const updateAvatarsWithRetry = (retries = 3) => {
             const avatarElements = document.querySelectorAll('.user-avatar-placeholder');
             
@@ -42,18 +42,18 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     loadDashboardData();
-    console.log('Cargando tareas del usuario...');
+    console.log('Loading user tasks...');
     loadUserTasks();
 });
 
 async function loadDashboardData() {
     const user = getCurrentUser();
-    console.log('Cargando métricas del dashboard');
+    console.log('Loading dashboard metrics');
     
     try {
         const response = await fetch(`${API_URL}/tasks?userId=${user.id}`);
         const tasks = await response.json();
-        console.log('Tareas cargadas:', tasks.length);
+        console.log('Tasks loaded:', tasks.length);
         
         const totalTasks = tasks.length;
         const completedTasks = tasks.filter(task => task.status === 'completed').length;
@@ -74,7 +74,7 @@ async function loadDashboardData() {
         document.getElementById('highPriorityCount').textContent = highPriorityPending;
         
     } catch (error) {
-        console.error('Error cargando métricas:', error);
+        console.error('Error loading metrics:', error);
     }
 }
 
@@ -87,7 +87,7 @@ async function loadUserTasks() {
         
         displayTasks(tasks);
     } catch (error) {
-        console.log('Error cargando tareas:', error);
+        console.log('Error loading tasks:', error);
     }
 }
 
@@ -96,7 +96,7 @@ function displayTasks(tasks) {
     tbody.innerHTML = '';
     
     if (tasks.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">No tienes tareas creadas</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">You have no tasks created</td></tr>';
         return;
     }
     
@@ -212,10 +212,10 @@ document.getElementById('newTaskForm').addEventListener('submit', async function
             loadDashboardData();
             loadUserTasks();
             
-            alert('Tarea creada exitosamente');
+            alert('Task created successfully');
         }
     } catch (error) {
-        alert('Error al crear la tarea');
+        alert('Error creating task');
         console.log('Error:', error);
     }
 });
@@ -244,7 +244,7 @@ document.querySelectorAll('[data-filter]').forEach(button => {
             const response = await fetch(url);
             let tasks = await response.json();
             
-            // Si el filtro es pending, agregar también in-progress
+            // If filter is pending, also add in-progress
             if (filter === 'pending') {
                 const progressResponse = await fetch(`${API_URL}/tasks?userId=${user.id}&status=in-progress`);
                 const progressTasks = await progressResponse.json();
@@ -253,7 +253,7 @@ document.querySelectorAll('[data-filter]').forEach(button => {
             
             displayTasks(tasks);
         } catch (error) {
-            console.log('Error filtrando tareas:', error);
+            console.log('Error filtering tasks:', error);
         }
     });
 });
@@ -273,10 +273,10 @@ document.getElementById('searchInput').addEventListener('input', function() {
     });
 });
 
-// Editar tarea
+// Edit task
 async function editTask(taskId) {
-    // Por ahora solo cambiar el status
-    const newStatus = prompt('Nuevo status (pending, in-progress, completed):');
+    // For now, just change the status
+    const newStatus = prompt('New status (pending, in-progress, completed):');
     if (!newStatus || !['pending', 'in-progress', 'completed'].includes(newStatus)) {
         return;
     }
@@ -293,16 +293,16 @@ async function editTask(taskId) {
         if (response.ok) {
             loadDashboardData();
             loadUserTasks();
-            alert('Tarea actualizada');
+            alert('Task updated');
         }
     } catch (error) {
-        alert('Error al actualizar tarea');
+        alert('Error updating task');
     }
 }
 
-// Eliminar tarea
+// Delete task
 async function deleteTask(taskId) {
-    if (!confirm('¿Estás seguro de eliminar esta tarea?')) {
+    if (!confirm('Are you sure you want to delete this task?')) {
         return;
     }
     
@@ -314,9 +314,9 @@ async function deleteTask(taskId) {
         if (response.ok) {
             loadDashboardData();
             loadUserTasks();
-            alert('Tarea eliminada');
+            alert('Task deleted');
         }
     } catch (error) {
-        alert('Error al eliminar tarea');
+        alert('Error deleting task');
     }
 }

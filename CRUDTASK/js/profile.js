@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
     const user = getCurrentUser();
-    console.log('Profile cargado, usuario:', user);
+    console.log('Profile loaded, user:', user);
     if (!user) {
         window.location.href = 'index.html';
         return;
@@ -114,15 +114,15 @@ function toggleEditMode() {
     isEditMode = !isEditMode;
     
     if (isEditMode) {
-        // Activar modo edición
+        // Activate edit mode
         document.getElementById('editProfileBtn').innerHTML = '<i class="bi bi-x-lg"></i> Cancel';
         
-        // Convertir campos a inputs
+        // Convert fields to inputs
         document.getElementById('infoFullName').innerHTML = `<input type="text" class="form-control form-control-sm" value="${originalData.fullName}" id="editFullName">`;
         document.getElementById('infoPhone').innerHTML = `<input type="text" class="form-control form-control-sm" value="${originalData.phone}" id="editPhone">`;
         document.getElementById('infoDepartment').innerHTML = `<input type="text" class="form-control form-control-sm" value="${originalData.department}" id="editDepartment">`;
         
-        // Agregar botón de guardar
+        // Add save button
         const cardBody = document.querySelector('.card-body');
         const saveBtn = document.createElement('div');
         saveBtn.className = 'mt-4 text-end';
@@ -131,7 +131,7 @@ function toggleEditMode() {
         cardBody.appendChild(saveBtn);
         
     } else {
-        // Cancelar edición
+        // Cancel edit
         cancelEdit();
     }
 }
@@ -140,33 +140,33 @@ function cancelEdit() {
     isEditMode = false;
     document.getElementById('editProfileBtn').innerHTML = '<i class="bi bi-pencil"></i> Edit Profile';
     
-    // Restaurar valores originales
+    // Restore original values
     document.getElementById('infoFullName').textContent = originalData.fullName;
     document.getElementById('infoPhone').textContent = originalData.phone;
     document.getElementById('infoDepartment').textContent = originalData.department;
     
-    // Remover botón de guardar
+    // Remove save button
     const saveBtn = document.getElementById('saveButtonContainer');
     if (saveBtn) saveBtn.remove();
 }
 
 async function saveProfile() {
     const user = getCurrentUser();
-    console.log('Guardando perfil');
+    console.log('Saving profile');
     
     const newFullName = document.getElementById('editFullName').value.trim();
     const newPhone = document.getElementById('editPhone').value.trim();
     const newDepartment = document.getElementById('editDepartment').value.trim();
-    console.log('Nuevos valores:', { newFullName, newPhone, newDepartment });
+    console.log('New values:', { newFullName, newPhone, newDepartment });
     
     if (!newFullName) {
-        console.log('Validación fallida: nombre vacío');
-        alert('El nombre completo es requerido');
+        console.log('Validation failed: empty name');
+        alert('Full name is required');
         return;
     }
     
     try {
-        // Actualizar en JSON Server
+        // Update in JSON Server
         const response = await fetch(`http://localhost:3000/users/${user.id}`, {
             method: 'PATCH',
             headers: {
@@ -179,29 +179,29 @@ async function saveProfile() {
             })
         });
         
-        if (!response.ok) throw new Error('Error al actualizar perfil');
+        if (!response.ok) throw new Error('Error updating profile');
         
         const updatedUser = await response.json();
         
-        // Actualizar localStorage
+        // Update localStorage
         saveSession(updatedUser);
         
-        // Actualizar datos originales
+        // Update original data
         originalData.fullName = newFullName;
         originalData.phone = newPhone;
         originalData.department = newDepartment;
         
-        // Salir del modo edición
+        // Exit edit mode
         cancelEdit();
         
-        // Recargar datos
+        // Reload data
         loadProfileData(updatedUser);
         
-        alert('Perfil actualizado exitosamente');
+        alert('Profile updated successfully');
         
     } catch (error) {
         console.error('Error saving profile:', error);
-        alert('Error al guardar los cambios. Por favor intenta nuevamente.');
+        alert('Error saving changes. Please try again.');
     }
 }
 
@@ -215,12 +215,12 @@ async function handleAvatarChange(event) {
     if (!file) return;
     
     if (!file.type.startsWith('image/')) {
-        alert('Por favor selecciona un archivo de imagen válido');
+        alert('Please select a valid image file');
         return;
     }
     
     if (file.size > 2 * 1024 * 1024) {
-        alert('La imagen no debe superar los 2MB');
+        alert('Image must not exceed 2MB');
         return;
     }
     
@@ -241,7 +241,7 @@ async function handleAvatarChange(event) {
                 })
             });
             
-            if (!response.ok) throw new Error('Error al actualizar avatar');
+            if (!response.ok) throw new Error('Error updating avatar');
             
             const updatedUser = await response.json();
             
@@ -250,18 +250,18 @@ async function handleAvatarChange(event) {
             updateAvatar('#profileAvatar', avatarBase64);
             updateAvatar('.user-avatar-placeholder', avatarBase64);
             
-            alert('Foto de perfil actualizada exitosamente');
+            alert('Profile photo updated successfully');
             
         } catch (error) {
             console.error('Error uploading avatar:', error);
-            alert('Error al subir la imagen. Por favor intenta nuevamente.');
+            alert('Error uploading image. Please try again.');
         }
     };
     
     reader.readAsDataURL(file);
 }
 function logout() {
-    if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+    if (confirm('Are you sure you want to log out?')) {
         localStorage.removeItem('currentUser');
         window.location.href = 'index.html';
     }

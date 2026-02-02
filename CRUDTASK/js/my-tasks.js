@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', function() {
     const user = getCurrentUser();
-    console.log('My tasks cargado, usuario:', user);
+    console.log('My tasks loaded, user:', user);
     if (!user) {
-        console.log('No hay sesión, redirigiendo');
+        console.log('No session, redirecting');
         window.location.href = 'index.html';
         return;
     }
@@ -41,22 +41,22 @@ async function loadMyTasks() {
         currentUser = getCurrentUser();
         if (!currentUser) return;
 
-        console.log('Cargando mis tareas para usuario:', currentUser.id);
+        console.log('Loading my tasks for user:', currentUser.id);
         const response = await fetch('http://localhost:3000/tasks');
         const tasks = await response.json();
-        console.log('Total tareas obtenidas:', tasks.length);
+        console.log('Total tasks retrieved:', tasks.length);
         
         allTasks = tasks.filter(task => task.userId == currentUser.id);
-        console.log('Tareas filtradas:', allTasks.length);
+        console.log('Filtered tasks:', allTasks.length);
         
-        console.log('Actualizando métricas...');
+        console.log('Updating metrics...');
         updateMetrics(allTasks);
-        console.log('Mostrando tareas en tabla...');
+        console.log('Displaying tasks in table...');
         displayTasks(allTasks);
         
     } catch (error) {
-        console.error('Error cargando mis tareas:', error);
-        showError('Error al cargar las tareas');
+        console.error('Error loading my tasks:', error);
+        showError('Error loading tasks');
     }
 }
 
@@ -80,7 +80,7 @@ function displayTasks(tasks) {
             <tr>
                 <td colspan="5" class="text-center text-muted py-4">
                     <i class="bi bi-inbox fs-1 d-block mb-2"></i>
-                    No tienes tareas asignadas
+                    You have no assigned tasks
                 </td>
             </tr>
         `;
@@ -95,7 +95,7 @@ function displayTasks(tasks) {
             <td>
                 <div>
                     <div class="fw-semibold">${task.title}</div>
-                    <small class="text-muted">${task.description || 'Sin descripción'}</small>
+                    <small class="text-muted">${task.description || 'No description'}</small>
                 </div>
             </td>
             <td>
@@ -163,9 +163,9 @@ function showError(message) {
     console.error(message);
 }
 
-// Función para cerrar sesión (heredada de api.js)
+// Function to logout (inherited from api.js)
 function logout() {
-    if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+    if (confirm('Are you sure you want to log out?')) {
         localStorage.removeItem('currentUser');
         window.location.href = 'index.html';
     }

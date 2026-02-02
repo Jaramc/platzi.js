@@ -2,9 +2,9 @@
   "users": [
     {
       "id": 1,
-      "fullName": "Admin User",
-      "email": "admin@crudzaso.com",
-      "password": "admin123",
+      "fullName": "Ximena",
+      "email": "ximena@gmail.com",
+      "password": "123456",
       "role": "admin"
     },
     {
@@ -26,27 +26,27 @@
   "tasks": [
     {
       "id": 1,
-      "title": "Completar proyecto final",
-      "description": "Desarrollar aplicación web usando HTML, CSS y JS",
+      "title": "Complete final project",
+      "description": "Develop web application using HTML, CSS and JS",
       "status": "pending",
       "userId": 2,
       "createdAt": "2026-02-01T10:00:00Z"
     },
     {
       "id": 2,
-      "title": "Estudiar para examen",
-      "description": "Repasar temas de programación web",
+      "title": "Study for exam",
+      "description": "Review web programming topics",
       "status": "in-progress",
       "userId": 2,
       "createdAt": "2026-02-02T09:00:00Z"
     },
     {
-      "title": "Reporte 3",
+      "title": "Report 3",
       "category": "project",
       "priority": "high",
       "status": "pending",
       "dueDate": "2026-02-17",
-      "description": "descripcion",
+      "description": "description",
       "userId": 2,
       "createdAt": "2026-02-02T15:09:34.730Z",
       "id": 3

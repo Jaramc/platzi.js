@@ -1,26 +1,26 @@
 const API_URL = 'http://localhost:3000';
 
 async function loginUser(email, password) {
-    console.log('Intentando login con:', email);
+    console.log('Attempting login with:', email);
     try {
         const response = await fetch(`${API_URL}/users?email=${email}`);
         const users = await response.json();
-        console.log('Usuarios encontrados:', users.length);
+        console.log('Users found:', users.length);
         
         if (users.length > 0 && users[0].password === password) {
-            console.log('Password correcto, login exitoso');
+            console.log('Password correct, login successful');
             return users[0];
         }
-        console.log('Usuario no encontrado o password incorrecto');
+        console.log('User not found or incorrect password');
         return null;
     } catch (error) {
-        console.error('Error al conectar con el servidor:', error);
+        console.error('Error connecting to server:', error);
         return null;
     }
 }
 
 async function registerUser(userData) {
-    console.log('Registrando usuario:', userData.email);
+    console.log('Registering user:', userData.email);
     try {
         const newUser = {
             fullName: userData.fullName,
@@ -29,7 +29,7 @@ async function registerUser(userData) {
             role: 'user'
         };
         
-        console.log('Enviando POST a /users');
+        console.log('Sending POST to /users');
         const response = await fetch(`${API_URL}/users`, {
             method: 'POST',
             headers: {
@@ -38,10 +38,10 @@ async function registerUser(userData) {
             body: JSON.stringify(newUser)
         });
         
-        console.log('Respuesta del servidor:', response.status);
+        console.log('Server response:', response.status);
         return await response.json();
     } catch (error) {
-        console.error('Error al registrar usuario:', error);
+        console.error('Error registering user:', error);
         return null;
     }
 }
